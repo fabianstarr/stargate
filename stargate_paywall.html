@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9 Stargatez — The Future Retro Arcade</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0a0a0f;
+    color: #f0e6d3;
+    font-family: 'Raleway', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Starfield background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(60, 20, 120, 0.3) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(20, 60, 120, 0.3) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 80%, rgba(120, 40, 20, 0.2) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 10%, rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 60%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 25%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 75%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 80%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 45%, rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 90%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 35%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(2px 2px at 45% 55%, rgba(232,193,99,0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 75% 15%, rgba(232,193,99,0.3) 0%, transparent 100%),
+      radial-gradient(2px 2px at 20% 65%, rgba(232,193,99,0.4) 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .header .sigil {
+    font-size: 3rem;
+    margin-bottom: 12px;
+    display: block;
+    filter: drop-shadow(0 0 20px rgba(232,193,99,0.6));
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { filter: drop-shadow(0 0 20px rgba(232,193,99,0.6)); }
+    50% { filter: drop-shadow(0 0 40px rgba(232,193,99,1)); }
+  }
+
+  .header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    font-weight: 900;
+    color: #e8c163;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    text-shadow: 0 0 40px rgba(232,193,99,0.4);
+  }
+
+  .header p {
+    font-size: 0.95rem;
+    color: rgba(240,230,211,0.7);
+    letter-spacing: 0.08em;
+    font-weight: 300;
+  }
+
+  /* Free Game Zone */
+  .game-zone {
+    margin-bottom: 48px;
+  }
+
+  .game-banner {
+    background: rgba(232,193,99,0.08);
+    border: 1px solid rgba(232,193,99,0.25);
+    border-radius: 12px;
+    padding: 16px 24px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .game-banner .label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: #e8c163;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .game-banner p {
+    font-size: 0.9rem;
+    color: rgba(240,230,211,0.8);
+  }
+
+  .game-frame {
+    width: 100%;
+    height: 600px;
+    border: 2px solid rgba(232,193,99,0.3);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 0 40px rgba(232,193,99,0.15);
+  }
+
+  .game-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  .game-link {
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  .game-link a {
+    color: #e8c163;
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid rgba(232,193,99,0.3);
+    transition: border-color 0.2s;
+  }
+
+  .game-link a:hover {
+    border-color: #e8c163;
+  }
+
+  /* Divider */
+  .section-divider {
+    text-align: center;
+    margin: 48px 0;
+    position: relative;
+  }
+
+  .section-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232,193,99,0.4), transparent);
+  }
+
+  .section-divider span {
+    position: relative;
+    background: #0a0a0f;
+    padding: 0 20px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: #e8c163;
+    text-transform: uppercase;
+  }
+
+  /* Paywall Zone */
+  .paywall-header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .paywall-header h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.3rem, 4vw, 1.8rem);
+    font-weight: 700;
+    color: #e8c163;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .paywall-header p {
+    font-size: 0.95rem;
+    color: rgba(240,230,211,0.7);
+    font-weight: 300;
+  }
+
+  /* Pricing grid */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+
+  @media (max-width: 640px) {
+    .pricing-grid { grid-template-columns: 1fr; }
+    .game-frame { height: 450px; }
+  }
+
+  .card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(232,193,99,0.2);
+    border-radius: 16px;
+    padding: 36px 28px;
+    position: relative;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(232,193,99,0.5);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(232,193,99,0.1);
+  }
+
+  .card.featured {
+    border-color: rgba(232,193,99,0.5);
+    background: rgba(232,193,99,0.05);
+    box-shadow: 0 0 40px rgba(232,193,99,0.1);
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #e8c163;
+    color: #0a0a0f;
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 16px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .card-emoji {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .card-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #e8c163;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .card-price {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .card-price span {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(240,230,211,0.6);
+  }
+
+  .card-desc {
+    font-size: 0.85rem;
+    color: rgba(240,230,211,0.6);
+    margin-bottom: 24px;
+    font-style: italic;
+    letter-spacing: 0.04em;
+  }
+
+  .feature-list {
+    list-style: none;
+    margin-bottom: 32px;
+    flex: 1;
+  }
+
+  .feature-list li {
+    font-size: 0.9rem;
+    color: rgba(240,230,211,0.85);
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .feature-list li::before {
+    content: '✦';
+    color: #e8c163;
+    font-size: 0.6rem;
+    flex-shrink: 0;
+  }
+
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 16px 24px;
+    border-radius: 10px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #e8c163, #c9a227);
+    color: #0a0a0f;
+    box-shadow: 0 4px 20px rgba(232,193,99,0.3);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #f0cc70, #e8c163);
+    box-shadow: 0 8px 30px rgba(232,193,99,0.5);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: #e8c163;
+    border: 1px solid rgba(232,193,99,0.5);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(232,193,99,0.1);
+    border-color: #e8c163;
+    transform: translateY(-2px);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    border-top: 1px solid rgba(232,193,99,0.15);
+    padding-top: 40px;
+  }
+
+  .footer p {
+    font-size: 0.8rem;
+    color: rgba(240,230,211,0.4);
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+
+  .footer a {
+    color: rgba(232,193,99,0.6);
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer a:hover { color: #e8c163; }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #e8c163, transparent);
+    margin: 20px auto;
+  }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <span class="sigil">✦</span>
+    <h1>9 Stargatez<br>Publishing & Studios</h1>
+    <p>The Future Retro Arcade</p>
+  </div>
+
+  <!-- FREE GAME ZONE -->
+  <div class="game-zone">
+    <div class="game-banner">
+      <div class="label">Always Free — No Account Needed</div>
+      <p>🕹️ Play <b>Fabian Starr ⭐ Celebrity Maze Escape</b> right now. No signup, no payment.</p>
+    </div>
+
+    <div class="game-frame">
+      <iframe src="https://fabianstarr.com/the-future-retro-arcade" title="Fabian Starr Celebrity Maze Escape" allowfullscreen></iframe>
+    </div>
+
+    <div class="game-link">
+      <a href="https://fabianstarr.com/the-future-retro-arcade" target="_blank" rel="noopener">Open game in full screen →</a>
+    </div>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="section-divider">
+    <span>Choose Your Pass</span>
+  </div>
+
+  <!-- PAYWALL ZONE -->
+  <div class="paywall-header">
+    <h2>Unlock the Full Temple</h2>
+    <p>Arcade Pass for the players. Oracle Pass for the seekers.</p>
+  </div>
+
+  <div class="pricing-grid">
+
+    <!-- Arcade Pass -->
+    <div class="card">
+      <span class="card-emoji">🎮</span>
+      <div class="card-title">Arcade Pass</div>
+      <div class="card-price">$4.99<span>/mo</span></div>
+      <div class="card-desc">For the players</div>
+      <ul class="feature-list">
+        <li>All arcade games (current + future)</li>
+        <li>9 Stargatez Pinball</li>
+        <li>New games added regularly</li>
+        <li>Cancel anytime</li>
+      </ul>
+      <a href="https://www.paypal.com/ncp/payment/U4P4AQQSGHN9Q"
+         class="btn btn-secondary"
+         target="_blank"
+         rel="noopener">
+        Get Arcade Pass
+      </a>
+    </div>
+
+    <!-- Oracle Pass -->
+    <div class="card featured">
+      <div class="featured-badge">Most Popular</div>
+      <span class="card-emoji">🔮</span>
+      <div class="card-title">Oracle Pass</div>
+      <div class="card-price">$9.99<span>/mo</span></div>
+      <div class="card-desc">For the seekers</div>
+      <ul class="feature-list">
+        <li>Everything in Arcade Pass</li>
+        <li>Stargate Oracle (tarot & cartomancy)</li>
+        <li>Tong Shu Chinese Almanac Calendar</li>
+        <li>Future oracle tools included</li>
+        <li>Cancel anytime</li>
+      </ul>
+      <a href="https://www.paypal.com/ncp/payment/N7Y5QDBVTF7AC"
+         class="btn btn-primary"
+         target="_blank"
+         rel="noopener">
+        Get Oracle Pass
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="divider"></div>
+    <p>Secure payments powered by PayPal · Cancel anytime</p>
+    <p style="margin-top:8px;">Questions? Reach us at</p>
+    <br>
+    <a href="https://fabianstarr.com">fabianstarr.com</a>
+    <br><br>
+    <p>© 2026 9 STARGATEZ PUBLISHING & STUDIOS</p>
+  </div>
+
+</div>
+
+</body>
+</html>
